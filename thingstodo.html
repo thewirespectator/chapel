@@ -3,15 +3,24 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover things to do in Chapel-en-le-Frith, from historic streets and local parks to walks around the Peak District.">
-  <title>Things to Do in Chapel-en-le-Frith | Chapel Town Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover things to do in Chapel-en-le-Frith, from historic streets and countryside walks to parks and local attractions.">
+  <title>Things to Do in Chapel-en-le-Frith | Visit Chapel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --green: #245c43;
-      --light-green: #edf4ee;
+      --dark-green: #193f2e;
+      --light-green: #edf3eb;
       --cream: #faf9f5;
+      --gold: #c49a55;
       --text: #26332b;
+      --muted: #68736b;
+      --border: #e5e8df;
     }
 
     * {
@@ -20,146 +29,301 @@
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background: var(--cream);
       color: var(--text);
       line-height: 1.7;
     }
 
     header {
-      background: var(--green);
+      background: var(--dark-green);
       color: white;
-      padding: 20px;
+      padding: 19px 24px;
     }
 
     nav {
-      max-width: 1050px;
+      max-width: 1150px;
       margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
       flex-wrap: wrap;
-      gap: 12px;
     }
 
-    nav a {
+    .logo {
       color: white;
       text-decoration: none;
-      margin-right: 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
     }
 
-    nav a:hover {
-      text-decoration: underline;
+    nav div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+    }
+
+    nav div a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    nav div a:hover {
+      color: #e5c58d;
     }
 
     .hero {
       background: var(--light-green);
-      padding: 65px 20px;
+      padding: 75px 20px 70px;
       text-align: center;
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.2;
-      margin: 0 0 16px;
+    .eyebrow {
       color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-green);
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      line-height: 1.15;
+      margin: 0 auto 18px;
+      max-width: 850px;
     }
 
     .hero p {
       max-width: 680px;
       margin: auto;
-      font-size: 1.1rem;
+      color: #536258;
+      font-size: 1.08rem;
     }
 
     main {
-      max-width: 1050px;
+      max-width: 1150px;
       margin: auto;
-      padding: 35px 20px 55px;
+      padding: 60px 24px 75px;
     }
 
     .intro {
-      max-width: 780px;
-      margin-bottom: 30px;
+      max-width: 760px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .intro h2,
+    .local-tip h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-green);
+      font-size: 2rem;
+      margin: 0 0 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin: 0;
     }
 
     .activities {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
     .activity {
       background: white;
-      border: 1px solid #e2e8e1;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+      padding: 27px;
+      box-shadow: 0 5px 18px rgba(25, 63, 46, 0.045);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .activity .emoji {
-      font-size: 2rem;
+    .activity:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 25px rgba(25, 63, 46, 0.09);
+    }
+
+    .emoji {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--light-green);
+      border-radius: 50%;
+      font-size: 1.65rem;
+      margin-bottom: 17px;
     }
 
     .activity h3 {
-      color: var(--green);
-      margin: 8px 0;
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-green);
+      font-size: 1.35rem;
+      margin: 0 0 10px;
     }
 
-    .activity a,
-    .useful-links a {
+    .activity p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 20px;
+      flex-grow: 1;
+    }
+
+    .activity a {
       color: var(--green);
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .activity a:hover {
+      text-decoration: underline;
     }
 
     .local-tip {
-      margin-top: 35px;
-      padding: 24px;
+      margin-top: 55px;
+      padding: 35px;
       background: var(--light-green);
       border-radius: 12px;
+      text-align: center;
+    }
+
+    .local-tip p {
+      max-width: 720px;
+      margin: 0 auto 18px;
+      color: #536258;
+    }
+
+    .useful-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .useful-links a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .useful-links a:hover {
+      text-decoration: underline;
     }
 
     footer {
-      background: #193f2e;
+      background: var(--dark-green);
       color: white;
       text-align: center;
-      padding: 25px 15px;
+      padding: 32px 20px;
+    }
+
+    footer p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+    }
+
+    footer .footer-links {
+      margin: 15px 0;
     }
 
     footer a {
       color: white;
-      margin: 0 8px;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.9rem;
+    }
+
+    footer a:hover {
+      color: #e5c58d;
+    }
+
+    @media (max-width: 850px) {
+      .activities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 17px 18px;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav div {
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 55px 20px;
+      }
+
+      main {
+        padding: 42px 18px 55px;
+      }
+
+      .activities {
+        grid-template-columns: 1fr;
+      }
+
+      .activity {
+        padding: 24px;
+      }
+
+      .local-tip {
+        padding: 27px 20px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <header>
     <nav>
-      <strong>Chapel Town Guide</strong>
+      <a class="logo" href="index.html">VISIT CHAPEL</a>
       <div>
         <a href="index.html">Home</a>
         <a href="directory.html">Business Directory</a>
-        <a href="things-to-do.html">Things to Do</a>
+        <a href="thingstodo.html">Things to Do</a>
       </div>
     </nav>
   </header>
 
   <section class="hero">
+    <div class="eyebrow">Explore the High Peak</div>
     <h1>Things to Do in Chapel-en-le-Frith</h1>
     <p>
-      Discover historic streets, countryside walks, family activities
-      and places to explore in Chapel-en-le-Frith and the surrounding High Peak.
+      From peaceful countryside walks to historic streets and
+      local attractions, discover what Chapel and the surrounding
+      area have to offer.
     </p>
   </section>
 
   <main>
+
     <section class="intro">
+      <div class="eyebrow">Discover Chapel</div>
       <h2>Explore our town</h2>
       <p>
         Known historically as the Capital of the Peak, Chapel-en-le-Frith
         combines a characterful old town with access to the beautiful
-        countryside of the Peak District. Whether you live locally or are
-        visiting for the day, here are some ideas to get you started.
+        countryside of the Peak District. Whether you're visiting for
+        the day or live locally, there's plenty to explore.
       </p>
     </section>
 
@@ -184,7 +348,8 @@
         <h3>Walk up Eccles Pike</h3>
         <p>
           Head into the countryside for a rewarding walk up Eccles Pike.
-          The summit offers panoramic views across the High Peak on a clear day.
+          The summit offers panoramic views across the High Peak on
+          a clear day.
         </p>
         <a href="https://visitpeakdistrict.com/towns-villages/chapel-en-le-frith"
            target="_blank" rel="noopener noreferrer">
@@ -196,7 +361,7 @@
         <div class="emoji">🌳</div>
         <h3>Visit Memorial Park</h3>
         <p>
-          Enjoy some time outdoors at Memorial Park, which has green space,
+          Enjoy some time outdoors at Memorial Park, with green space,
           a children's playground, skate and BMX ramps, a bowling green
           and multi-use sports facilities.
         </p>
@@ -222,11 +387,11 @@
 
       <article class="activity">
         <div class="emoji">🚶</div>
-        <h3>Find a local walking route</h3>
+        <h3>Find a Local Walking Route</h3>
         <p>
           Explore the parish using published walking routes, including
-          the Bradshaw Hall, Eccles House and Five Halls walks. Check
-          route length and conditions before setting off.
+          the Bradshaw Hall, Eccles House and Five Halls walks.
+          Check route length and conditions before setting off.
         </p>
         <a href="https://chapelpc.org/visiting-the-parish/lots-to-see-and-do-2/chapel-walks-2"
            target="_blank" rel="noopener noreferrer">
@@ -236,44 +401,53 @@
 
       <article class="activity">
         <div class="emoji">☕</div>
-        <h3>Support local businesses</h3>
+        <h3>Support Local Businesses</h3>
         <p>
           Take a break at a local café, find an independent shop or
-          discover somewhere to eat in town.
+          discover somewhere to eat in town. Support the businesses
+          that make Chapel special.
         </p>
-        <a href="directory.html">Browse the business directory →</a>
+        <a href="directory.html">
+          Browse the business directory →
+        </a>
       </article>
 
     </section>
 
     <section class="local-tip">
+      <div class="eyebrow">Before you set off</div>
       <h2>Planning your visit?</h2>
       <p>
-        Check the official visitor information and walking guides before
-        travelling. Outdoor routes can include uneven paths, hills and
-        muddy sections, so choose a walk that suits your ability and
-        check local conditions.
+        Outdoor routes can include uneven paths, hills and muddy sections.
+        Choose a walk that suits your ability and check local conditions
+        before travelling.
       </p>
-      <p class="useful-links">
+
+      <div class="useful-links">
         <a href="https://chapelpc.org/visiting-the-parish/lots-to-see-and-do-2"
            target="_blank" rel="noopener noreferrer">
-          Official visitor guide
+          Official visitor guide ↗
         </a>
-        &nbsp; | &nbsp;
+
         <a href="https://visitpeakdistrict.com/"
            target="_blank" rel="noopener noreferrer">
-          Visit the Peak District
+          Visit the Peak District ↗
         </a>
-      </p>
+      </div>
     </section>
+
   </main>
 
   <footer>
-    <p>Chapel Town Guide — Discover your local area.</p>
-    <a href="index.html">Home</a>
-    <a href="directory.html">Business Directory</a>
-    <a href="things-to-do.html">Things to Do</a>
-    <p>Local information guide. Check details with the relevant organisations before visiting.</p>
+    <a class="logo" href="index.html">VISIT CHAPEL</a>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="directory.html">Business Directory</a>
+      <a href="thingstodo.html">Things to Do</a>
+    </div>
+    <p>Discover Chapel-en-le-Frith and the surrounding High Peak.</p>
+    <p>Local information guide. Check details with relevant organisations before visiting.</p>
   </footer>
+
 </body>
 </html>

@@ -2,481 +2,499 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore local businesses and services in Chapel-en-le-Frith, Derbyshire. Find shops, food and drink, trades and more.">
-  <title>Local Business Directory | Discover Chapel</title>
-  <style>
-    :root {
-      --green: #173e35;
-      --light-green: #eaf0e6;
-      --cream: #f7f8f5;
-      --text: #23312c;
-      --muted: #647168;
-      --border: #e0e6df;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      background: var(--green);
-      color: white;
-      padding: 18px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    header a {
-      color: white;
-      text-decoration: none;
-    }
-
-    .logo {
-      font-size: 1.2rem;
-      font-weight: bold;
-    }
-
-    .back-link {
-      font-size: .95rem;
-    }
-
-    .hero {
-      background: var(--light-green);
-      padding: 55px 7% 45px;
-    }
-
-    .eyebrow {
-      color: #386653;
-      font-weight: bold;
-      font-size: .8rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    h1 {
-      color: var(--green);
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin: 10px 0;
-    }
-
-    .hero p {
-      max-width: 650px;
-      color: #4f5e54;
-    }
-
-    main {
-      max-width: 1150px;
-      margin: auto;
-      padding: 35px 22px 65px;
-    }
-
-    .notice {
-      padding: 13px 15px;
-      margin-bottom: 25px;
-      border: 1px solid #d6dfc7;
-      border-radius: 8px;
-      background: #f0f4e9;
-      color: #3b5140;
-      font-size: .9rem;
-    }
-
-    .search-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(190px, .4fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1px solid #cbd5cc;
-      border-radius: 7px;
-      background: white;
-      color: var(--text);
-      font: inherit;
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid #54846b;
-      outline-offset: 2px;
-    }
-
-    .results-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0 15px;
-    }
-
-    .results-line h2 {
-      color: var(--green);
-      font-size: 1.35rem;
-    }
-
-    #result-count {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .business-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 18px;
-    }
-
-    .business-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-height: 220px;
-    }
-
-    .category {
-      display: inline-block;
-      background: var(--light-green);
-      color: var(--green);
-      padding: 4px 9px;
-      border-radius: 20px;
-      font-size: .78rem;
-      font-weight: bold;
-      margin-bottom: 13px;
-    }
-
-    .business-card h3 {
-      font-size: 1.15rem;
-      color: var(--green);
-      margin-bottom: 7px;
-    }
-
-    .business-card p {
-      color: var(--muted);
-      font-size: .93rem;
-      margin-bottom: 13px;
-    }
-
-    .business-card a {
-      color: #23634f;
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: auto;
-    }
-
-    .business-card a:hover {
-      text-decoration: underline;
-    }
-
-    .empty {
-      padding: 35px 15px;
-      text-align: center;
-      color: var(--muted);
-      background: white;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .empty h3 {
-      color: var(--green);
-      margin-bottom: 5px;
-    }
-
-    .submit-section {
-      margin-top: 40px;
-      padding: 25px;
-      border-radius: 10px;
-      background: var(--light-green);
-    }
-
-    .submit-section h2 {
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-
-    .submit-section p {
-      margin-bottom: 12px;
-    }
-
-    .submit-section a {
-      color: #23634f;
-      font-weight: bold;
-    }
-
-    footer {
-      padding: 25px 7%;
-      background: var(--green);
-      color: white;
-      font-size: .9rem;
-    }
-
-    footer a {
-      color: white;
-    }
-
-    @media (max-width: 600px) {
-      .search-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 40px 6%;
-      }
-
-      main {
-        padding: 25px 16px 45px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <a class="logo" href="index.html">Discover Chapel</a>
-    <a class="back-link" href="index.html">← Back to homepage</a>
-  </header>
-
-  <section class="hero">
-    <p class="eyebrow">Support local</p>
-    <h1>Chapel Business Directory</h1>
-    <p>Discover local shops, places to eat, independent businesses and useful services in Chapel-en-le-Frith and the surrounding area.</p>
-  </section>
-
-  <main>
-    <div class="notice">
-  <strong>Local business guide:</strong>
-  Listings are compiled from publicly available sources.
-  Please confirm details directly with businesses before visiting.
-</div>
-
-    <section aria-label="Search businesses">
-      <div class="search-panel">
-        <input
-          type="search"
-          id="search"
-          placeholder="Search businesses or services..."
-          aria-label="Search businesses or services"
-        >
-
-        <select id="category" aria-label="Filter by category">
-          <option value="all">All categories</option>
-          <option value="Food & Drink">Food &amp; drink</option>
-          <option value="Shops">Shops</option>
-          <option value="Trades">Trades &amp; home services</option>
-          <option value="Health & Beauty">Health &amp; beauty</option>
-          <option value="Other Services">Other services</option>
-        </select>
-      </div>
-    </section>
-
-    <div class="results-line">
-      <h2>Browse local businesses</h2>
-      <p id="result-count" aria-live="polite"></p>
-    </div>
-
-    <div id="business-list" class="business-grid"></div>
-
-    <section class="submit-section">
-      <h2>Own a local business?</h2>
-      <p>We plan to add a way for local businesses to request a listing. For now, this directory is being developed and the sample entries need replacing with verified details.</p>
-      <a href="index.html">Return to Discover Chapel →</a>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>Discover Chapel-en-le-Frith</strong></p>
-    <p>An independent local guide to Chapel-en-le-Frith, Derbyshire.</p>
-    <p><a href="index.html">Homepage</a></p>
-  </footer>
-
-  <script>
-    // These are demonstration entries, not real business listings.
-    // Replace them with verified local businesses before launch.
-
-    
-const businesses = [
-  {
-    name: "Amore Cafe",
-    category: "Food & Drink",
-    address: "100 Market Street, Chapel-en-le-Frith, SK23 0HZ",
-    phone: "01298 938544",
-    description: "Local coffee shop serving the Chapel-en-le-Frith community.",
-    keywords: "coffee cafe breakfast brunch drinks"
-  },
- 
-{
-  name: "Rems Cafe Bar & Restaurant",
-  category: "Food & Drink",
-  address: "29 Market Street, Chapel-en-le-Frith, SK23 0HP",
-  phone: "01298 816577",
-  website: "https://www.rems-bar.co.uk/",
-  description: "Cafe bar and restaurant in the town centre.",
-  keywords: "restaurant bar food dining"
-},
-
-  {
-    name: "Fosters of Chapel",
-    category: "Shops",
-    address: "3 Hayfield Road East, Chapel-en-le-Frith, SK23 0JF",
-    phone: "01298 813862",
-    description: "Local florist, deli and greengrocer.",
-    keywords: "flowers florist deli fruit vegetables food"
-  },
-  {
-    name: "High Peak Tech & Hobbies",
-    category: "Shops",
-    address: "21 Market Street, Chapel-en-le-Frith, SK23 0HP",
-    phone: "01298 813736",
-    description: "Independent electronics, technology and hobby shop.",
-    keywords: "computer technology electronics repairs hobbies gaming"
-  },
-  {
-    name: "Halls Mica Hardware",
-    category: "Shops",
-    address: "116 Market Street, Chapel-en-le-Frith, SK23 0HZ",
-    phone: "01298 812260",
-    description: "Local hardware and DIY supplies shop.",
-    keywords: "hardware diy tools home improvement"
-  },
-  {
-    name: "itsy Bitsy Boutique",
-    category: "Shops",
-    address: "132 Market Street, Chapel-en-le-Frith, SK23 0HZ",
-    phone: "01298 938118",
-    website: "https://www.itsybitsyboutique.co.uk",
-    description: "Independent fashion and lifestyle boutique.",
-    keywords: "clothing fashion boutique gifts shopping"
-  },
-  {
-    name: "Alta Hair and Beauty Studio",
-    category: "Health & Beauty",
-    address: "4–6 Market Place, Chapel-en-le-Frith, SK23 0EN",
-    phone: "01298 938383",
-    website: "https://altahair.com",
-    description: "Hair salon and beauty treatment studio.",
-    keywords: "hairdresser hair salon beauty treatments nails"
-  },
-  {
-    name: "The Old Cell Ale Bar",
-    category: "Food & Drink",
-    address: "10 Market Place, Chapel-en-le-Frith, SK23 0EN",
-    phone: "07500 021946",
-    website: "https://www.theoldcell.co.uk/",
-    description: "Independent ale bar in Chapel's historic Market Place.",
-    keywords: "pub ale bar drinks local beer"
-  }
-];
-
-
-    const searchInput = document.getElementById("search");
-    const categorySelect = document.getElementById("category");
-    const businessList = document.getElementById("business-list");
-    const resultCount = document.getElementById("result-count");
-
-    function renderBusinesses() {
-      const query = searchInput.value.trim().toLowerCase();
-      const selectedCategory = categorySelect.value;
-
-      const filtered = businesses.filter(function (business) {
-        const searchableText = (
-          business.name + " " +
-          business.category + " " +
-          business.description + " " +
-          business.keywords
-        ).toLowerCase();
-
-        const matchesSearch = searchableText.includes(query);
-        const matchesCategory =
-          selectedCategory === "all" ||
-          business.category === selectedCategory;
-
-        return matchesSearch && matchesCategory;
-      });
-
-      resultCount.textContent =
-        filtered.length + (filtered.length === 1 ? " business" : " businesses");
-
-      businessList.replaceChildren();
-
-      if (filtered.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-
-        const heading = document.createElement("h3");
-        heading.textContent = "No matching businesses";
-        const message = document.createElement("p");
-        message.textContent = "Try another search or choose a different category.";
-
-        empty.append(heading, message);
-        businessList.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach(function (business) {
-        const card = document.createElement("article");
-        card.className = "business-card";
-
-        const category = document.createElement("span");
-        category.className = "category";
-        category.textContent = business.category;
-
-        const heading = document.createElement("h3");
-        heading.textContent = business.name;
-
-        
-const description = document.createElement("p");
-description.textContent = business.description;
-
-const address = document.createElement("p");
-address.textContent = "📍 " + business.address;
-
-const phone = document.createElement("a");
-phone.href = "tel:" + business.phone.replace(/\s/g, "");
-phone.textContent = "☎ Call " + business.phone;
-phone.setAttribute("aria-label", "Call " + business.name);
-
-
-card.append(category, heading, description, address, phone);
-
-if (business.website) {
-  const websiteLink = document.createElement("a");
-  websiteLink.href = business.website;
-  websiteLink.textContent = "Visit website ↗";
-  websiteLink.target = "_blank";
-  websiteLink.rel = "noopener noreferrer";
-  card.appendChild(websiteLink);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover local businesses, independent shops, cafes and restaurants in Chapel-en-le-Frith.">
+<title>Business Directory | Visit Chapel-en-le-Frith</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:#faf9f6;
+  color:#26352e;
+  line-height:1.6;
 }
 
-businessList.appendChild(card);
+header {
+  background:white;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e9e9e3;
+}
 
+.logo {
+  color:#214b3c;
+  font-weight:700;
+  font-size:1.2rem;
+  text-decoration:none;
+}
 
-      });
+.logo span { color:#b18a53; }
+
+header a.back {
+  color:#53645a;
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:600;
+}
+
+.hero {
+  background:#214b3c;
+  color:white;
+  padding:65px 9%;
+}
+
+.eyebrow {
+  color:#d9c18e;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:.8rem;
+  font-weight:700;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+}
+
+h1 {
+  font-size:clamp(2.5rem,6vw,4rem);
+  line-height:1.15;
+  margin:12px 0;
+}
+
+.hero p {
+  max-width:600px;
+  color:#dce6df;
+}
+
+main {
+  max-width:1200px;
+  margin:auto;
+  padding:55px 25px 75px;
+}
+
+.search-box {
+  background:white;
+  border:1px solid #e4e8e1;
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+
+.search-box label {
+  display:block;
+  font-weight:700;
+  margin-bottom:10px;
+  color:#214b3c;
+}
+
+.search-panel {
+  display:grid;
+  grid-template-columns:1fr 250px;
+  gap:12px;
+}
+
+input,select {
+  width:100%;
+  padding:14px;
+  border:1px solid #d8dfd8;
+  border-radius:7px;
+  font:inherit;
+  background:#fff;
+}
+
+input:focus,select:focus {
+  outline:2px solid #648d72;
+  outline-offset:2px;
+}
+
+.results-line {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:38px 0 20px;
+  gap:10px;
+}
+
+.results-line h2 {
+  color:#214b3c;
+  font-size:1.8rem;
+}
+
+#result-count {
+  color:#778077;
+  font-size:.9rem;
+}
+
+.business-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+
+.business-card {
+  background:white;
+  border:1px solid #e7e9e3;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+}
+
+.business-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 9px 25px rgba(0,0,0,.07);
+}
+
+.business-image {
+  height:170px;
+  width:100%;
+  object-fit:cover;
+  display:block;
+  background:#e9eee7;
+}
+
+.card-content {
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.category {
+  display:inline-block;
+  align-self:flex-start;
+  background:#edf2e9;
+  color:#315b43;
+  padding:5px 11px;
+  border-radius:20px;
+  font-size:.75rem;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.business-card h3 {
+  color:#214b3c;
+  font-size:1.35rem;
+  margin-bottom:8px;
+}
+
+.description {
+  color:#727b73;
+  font-size:.92rem;
+  margin-bottom:15px;
+}
+
+.detail {
+  font-size:.85rem;
+  color:#59675e;
+  margin-bottom:8px;
+}
+
+.actions {
+  margin-top:auto;
+  padding-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.actions a {
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:700;
+  color:#fff;
+  background:#214b3c;
+  padding:9px 13px;
+  border-radius:5px;
+}
+
+.actions a.secondary {
+  color:#214b3c;
+  background:#edf2e9;
+}
+
+.empty {
+  background:white;
+  padding:35px;
+  border-radius:10px;
+  text-align:center;
+  color:#647168;
+}
+
+.empty h3 { color:#214b3c; }
+
+.submit {
+  margin-top:55px;
+  background:#edf1e9;
+  padding:35px;
+  border-radius:10px;
+}
+
+.submit h2 {
+  color:#214b3c;
+  font-size:1.8rem;
+  margin-bottom:8px;
+}
+
+.submit p {
+  color:#66736b;
+  margin-bottom:15px;
+}
+
+.submit a {
+  color:#315b43;
+  font-weight:700;
+}
+
+footer {
+  background:#173e35;
+  color:white;
+  padding:35px 9%;
+}
+
+footer p {
+  color:#d5e0d8;
+  font-size:.9rem;
+}
+
+footer a { color:#e2c18c; }
+
+@media(max-width:650px) {
+  header {
+    padding:17px 6%;
+  }
+
+  .hero { padding:48px 7%; }
+
+  main { padding:35px 16px 55px; }
+
+  .search-panel { grid-template-columns:1fr; }
+
+  .results-line {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">VISIT <span>CHAPEL</span></a>
+  <a class="back" href="index.html">← Back to homepage</a>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Support local · Discover more</p>
+  <h1>Local Business Directory</h1>
+  <p>Find independent shops, cafes, restaurants and services in Chapel-en-le-Frith and the surrounding area.</p>
+</section>
+
+<main>
+
+<section class="search-box">
+  <label for="search">Find a local business</label>
+  <div class="search-panel">
+    <input type="search" id="search" placeholder="Try searching for cafes, flowers, hardware...">
+    <select id="category">
+      <option value="all">All categories</option>
+      <option value="Food & Drink">Food & drink</option>
+      <option value="Shops">Shops</option>
+      <option value="Trades">Trades & home services</option>
+      <option value="Health & Beauty">Health & beauty</option>
+      <option value="Other Services">Other services</option>
+    </select>
+  </div>
+</section>
+
+<div class="results-line">
+  <h2>Explore local businesses</h2>
+  <p id="result-count"></p>
+</div>
+
+<div id="business-list" class="business-grid"></div>
+
+<section class="submit">
+  <h2>Own a local business?</h2>
+  <p>We want to help promote independent businesses in Chapel-en-le-Frith. Get in touch if you'd like to be included in our directory.</p>
+  <a href="mailto:hello@example.com">Request a listing →</a>
+</section>
+
+</main>
+
+<footer>
+  <strong>Visit Chapel-en-le-Frith</strong>
+  <p>An independent guide to our town in the heart of Derbyshire.</p>
+  <p><a href="index.html">Return to homepage</a></p>
+</footer>
+
+<script>
+const businesses = [
+{
+name:"Amore Cafe",
+category:"Food & Drink",
+address:"100 Market Street, Chapel-en-le-Frith, SK23 0HZ",
+phone:"01298 938544",
+description:"Local coffee shop serving the Chapel-en-le-Frith community.",
+keywords:"coffee cafe breakfast brunch drinks"
+},
+{
+name:"Rems Cafe Bar & Restaurant",
+category:"Food & Drink",
+address:"29 Market Street, Chapel-en-le-Frith, SK23 0HP",
+phone:"01298 816577",
+website:"https://www.rems-bar.co.uk/",
+description:"Cafe bar and restaurant in the town centre.",
+keywords:"restaurant bar food dining"
+},
+{
+name:"Fosters of Chapel",
+category:"Shops",
+address:"3 Hayfield Road East, Chapel-en-le-Frith, SK23 0JF",
+phone:"01298 813862",
+description:"Local florist, deli and greengrocer.",
+keywords:"flowers florist deli fruit vegetables food"
+},
+{
+name:"High Peak Tech & Hobbies",
+category:"Shops",
+address:"21 Market Street, Chapel-en-le-Frith, SK23 0HP",
+phone:"01298 813736",
+description:"Independent electronics, technology and hobby shop.",
+keywords:"computer technology electronics repairs hobbies gaming"
+},
+{
+name:"Halls Mica Hardware",
+category:"Shops",
+address:"116 Market Street, Chapel-en-le-Frith, SK23 0HZ",
+phone:"01298 812260",
+description:"Local hardware and DIY supplies shop.",
+keywords:"hardware diy tools home improvement"
+},
+{
+name:"itsy Bitsy Boutique",
+category:"Shops",
+address:"132 Market Street, Chapel-en-le-Frith, SK23 0HZ",
+phone:"01298 938118",
+website:"https://www.itsybitsyboutique.co.uk",
+description:"Independent fashion and lifestyle boutique.",
+keywords:"clothing fashion boutique gifts shopping"
+},
+{
+name:"Alta Hair and Beauty Studio",
+category:"Health & Beauty",
+address:"4–6 Market Place, Chapel-en-le-Frith, SK23 0EN",
+phone:"01298 938383",
+website:"https://altahair.com",
+description:"Hair salon and beauty treatment studio.",
+keywords:"hairdresser hair salon beauty treatments nails"
+},
+{
+name:"The Old Cell Ale Bar",
+category:"Food & Drink",
+address:"10 Market Place, Chapel-en-le-Frith, SK23 0EN",
+phone:"07500 021946",
+website:"https://www.theoldcell.co.uk/",
+description:"Independent ale bar in Chapel's historic Market Place.",
+keywords:"pub ale bar drinks local beer"
+}
+];
+
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const list = document.getElementById("business-list");
+const count = document.getElementById("result-count");
+
+function renderBusinesses() {
+  const query = search.value.trim().toLowerCase();
+  const selected = category.value;
+
+  const filtered = businesses.filter(b => {
+    const text = (b.name+" "+b.category+" "+b.description+" "+b.keywords+" "+b.address).toLowerCase();
+    return text.includes(query) && (selected==="all" || b.category===selected);
+  });
+
+  count.textContent = filtered.length+" businesses found";
+  list.replaceChildren();
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className="empty";
+    empty.innerHTML="<h3>No matching businesses</h3><p>Try another search or category.</p>";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(b => {
+    const card=document.createElement("article");
+    card.className="business-card";
+
+    const image=document.createElement("div");
+    image.className="business-image";
+    image.setAttribute("role","img");
+    image.setAttribute("aria-label","Photo coming soon for "+b.name);
+    image.style.display="flex";
+    image.style.alignItems="center";
+    image.style.justifyContent="center";
+    image.style.color="#61766a";
+    image.textContent="📍 "+b.name;
+
+    const content=document.createElement("div");
+    content.className="card-content";
+
+    const tag=document.createElement("span");
+    tag.className="category";
+    tag.textContent=b.category;
+
+    const heading=document.createElement("h3");
+    heading.textContent=b.name;
+
+    const description=document.createElement("p");
+    description.className="description";
+    description.textContent=b.description;
+
+    const address=document.createElement("p");
+    address.className="detail";
+    address.textContent="📍 "+b.address;
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const phone=document.createElement("a");
+    phone.href="tel:"+b.phone.replace(/\s/g,"");
+    phone.textContent="Call business";
+    actions.appendChild(phone);
+
+    if(b.website) {
+      const link=document.createElement("a");
+      link.className="secondary";
+      link.href=b.website;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="Website ↗";
+      actions.appendChild(link);
     }
 
-    searchInput.addEventListener("input", renderBusinesses);
-    categorySelect.addEventListener("change", renderBusinesses);
+    content.append(tag,heading,description,address,actions);
+    card.append(image,content);
+    list.appendChild(card);
+  });
+}
 
-    renderBusinesses();
-  </script>
+search.addEventListener("input",renderBusinesses);
+category.addEventListener("change",renderBusinesses);
+
+renderBusinesses();
+</script>
 
 </body>
 </html>
